@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smith Enterprises — Contact</title>
+  <style>
+    :root{--accent:#0f766e;--muted:#6b7280;--bg:#f7f7f9}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:var(--bg);color:#111}
+    .container{max-width:1100px;margin:36px auto;padding:24px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.06);padding:28px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#10b981);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{font-size:20px;margin:0}
+    p.lead{color:var(--muted);margin:6px 0 18px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr;}.contact-meta{order:-1}}
+    form .field{margin-bottom:12px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:#374151}
+    input[type=text], input[type=email], input[type=tel], textarea, select{
+      width:100%;padding:10px 12px;border-radius:8px;border:1px solid #e6e9ef;font-size:15px;outline:none
+    }
+    textarea{min-height:120px;resize:vertical}
+    .actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+    .btn.secondary{background:#eef2ff;color:#111;border:1px solid #e9edf6}
+    .small{font-size:13px;color:var(--muted)}
+    .contact-card{padding:18px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdfc);}
+    .meta-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+    .meta-icon{width:44px;height:44px;border-radius:8px;background:#f1faf9;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    .meta-content strong{display:block}
+    .map{width:100%;height:220px;border-radius:10px;overflow:hidden;border:1px solid #e6e9ef}
+    footer.note{margin-top:14px;font-size:13px;color:var(--muted)}
+    .error{border-color:#ef4444}
+    .error-text{color:#ef4444;font-size:13px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <div class="logo">SP</div>
+        <div>
+          <h1>Smith Enterprises — Paver Blocks</h1>
+          <p class="lead">Contact us for orders, site queries, or technical assistance by filling out the form below.</p>
+        </div>
+      </header>
+      <div class="grid">
+        <div>
+          <form id="contactForm" action="contact_submit.php" method="POST" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="example@domain.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91 98XXXXXXXX" required />
+            </div>
+            <div class="field">
+              <label for="service">Service</label>
+              <select id="service" name="service">
+                <option value="order">Order / Quotation</option>
+                <option value="site">Site Visit</option>
+                <option value="support">Technical Support</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your message here..."></textarea>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn">Send Message</button>
+              <button type="button" class="btn secondary" onclick="resetForm()">Reset</button>
+              <div style="margin-left:auto;" class="small">We respond within 24 hours.</div>
+            </div>
+            <div id="formMsg" role="status" style="margin-top:10px"></div>
+          </form>
+        </div>
+        <aside class="contact-meta">
+          <div class="contact-card">
+            <div class="meta-row">
+              <div class="meta-icon">📞</div>
+              <div class="meta-content">
+                <strong>Phone</strong>
+                <div class="small">+91 98765 43210</div>
+              </div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-icon">✉️</div>
+              <div class="meta-content">
+                <strong>Email</strong>
+                <div class="small">info@smithpaver.com</div>
+              </div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-icon">📍</div>
+              <div class="meta-content">
+                <strong>Address</strong>
+                <div class="small">Plot No. 12, Industrial Area, Pune, Maharashtra</div>
+              </div>
+            </div>
+            <div class="map" style="margin-top:8px">
+              <iframe width="100%" height="100%" frameborder="0" style="border:0" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.0!2d73.0!3d18.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDMwJzQwLjAiTiA3M8KwMDAnMDIuMCJF!5e0!3m2!1sen!2sin!4v1690000000000"
+                aria-hidden="false"></iframe>
+            </div>
+            <footer class="note">Or call us — Mon to Sat (9:00 — 18:00)</footer>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      let ok = true;
+      msg.textContent='';
+      [form.name,form.email,form.phone].forEach(el=>el.classList.remove('error'));
+      if(!name){form.name.classList.add('error'); ok=false}
+      if(!email||!/^\S+@\S+\.\S+$/.test(email)){form.email.classList.add('error'); ok=false}
+      if(!phone||phone.length<9){form.phone.classList.add('error'); ok=false}
+      if(!ok){msg.innerHTML='<div class="error-text">Please fill all required fields correctly.</div>'; return}
+      form.submit();
+    });
+    function resetForm(){ form.reset(); msg.textContent=''; [form.name,form.email,form.phone].forEach(el=>el.classList.remove('error')) }
+  </script>
+</body>
+</html>
